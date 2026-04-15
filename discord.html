@@ -1,8 +1,11 @@
-/Users/matteo/Downloads/UnitedSMP secondo Sito/unitedsocietymc.html<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="it" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>UnitedSocietyMC — Costruisci il tuo Mondo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1176,6 +1179,11 @@ function switchTab(tab, btn) {
 }
 
 /* ── Sban ── */
+function sanitizeInput(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
 function submitSban() {
   const nick = document.getElementById('sban-nick').value.trim();
   const reason = document.getElementById('sban-reason').value;
@@ -1184,6 +1192,16 @@ function submitSban() {
     alert('Per favore compila tutti i campi prima di inviare.');
     return;
   }
+  if (!/^[a-zA-Z0-9_]{3,16}$/.test(nick)) {
+    alert('Il nickname deve contenere solo lettere, numeri e underscore (3-16 caratteri).');
+    return;
+  }
+  if (text.length > 1000) {
+    alert('La spiegazione non può superare i 1000 caratteri.');
+    return;
+  }
+  const safeNick = sanitizeInput(nick);
+  const safeText = sanitizeInput(text);
   document.getElementById('sban-form').style.display = 'none';
   document.getElementById('sban-progress').style.display = 'block';
 }
